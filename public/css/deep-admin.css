@@ -1,0 +1,807 @@
+/* ==========================================================================
+   Thème DEEP pour Laravel-Admin (AdminLTE 2 / Bootstrap 3)
+   Chargé via Admin::css() dans app/Admin/bootstrap.php
+   Base : skin-green (config/admin.php)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..800&family=Source+Sans+3:wght@400..700&display=swap');
+
+:root {
+  --deep-green-900: #0B3B24;
+  --deep-green-700: #14663B;
+  --deep-green-100: #E4F1E9;
+  --deep-orange: #FF8000;
+  --deep-orange-hover: #FF9529;
+  --deep-ink: #14201A;
+  --deep-muted: #4D5B53;
+  --deep-bg: #F3F5F1;
+  --deep-line: #DDE3DC;
+  --deep-line-soft: #E8ECE6;
+  --deep-field: #C9D2C8;
+}
+
+/* ---------- Base ---------- */
+body,
+.skin-green {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  color: var(--deep-ink);
+}
+h1, h2, h3, h4,
+.content-header > h1,
+.box-title,
+.main-header .logo {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+a { color: var(--deep-green-700); }
+a:hover, a:focus { color: var(--deep-green-900); }
+a:focus-visible, button:focus-visible, .btn:focus-visible, .form-control:focus-visible {
+  outline: 3px solid var(--deep-orange);
+  outline-offset: 2px;
+}
+.content-wrapper,
+.right-side { background: var(--deep-bg); }
+
+/* ---------- En-tête ---------- */
+.skin-green .main-header .logo {
+  background: var(--deep-green-900);
+  color: #fff;
+  font-weight: 500;
+  font-size: 20px;
+  border-bottom: 0;
+}
+.skin-green .main-header .logo:hover { background: var(--deep-green-900); }
+.skin-green .main-header .logo b { font-weight: 800; color: var(--deep-orange); }
+.skin-green .main-header .navbar {
+  background: #fff;
+  border-bottom: 1px solid var(--deep-line);
+  box-shadow: none;
+}
+.skin-green .main-header .navbar .sidebar-toggle { color: var(--deep-ink); }
+.skin-green .main-header .navbar .sidebar-toggle:hover,
+.skin-green .main-header .navbar .nav > li > a:hover,
+.skin-green .main-header .navbar .nav > li > a:focus,
+.skin-green .main-header .navbar .nav .open > a,
+.skin-green .main-header .navbar .nav .open > a:hover {
+  background: var(--deep-green-100);
+  color: var(--deep-green-900);
+}
+.skin-green .main-header .navbar .nav > li > a { color: var(--deep-ink); font-weight: 600; }
+.skin-green .main-header .navbar .navbar-custom-menu .user-menu > a { padding: 15px 14px; }
+
+/* ---------- Menu latéral ---------- */
+.skin-green .main-sidebar,
+.skin-green .left-side { background: var(--deep-green-900); }
+.skin-green .sidebar-menu > li.header {
+  color: #7FA38D;
+  background: var(--deep-green-900);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 11px;
+  font-weight: 700;
+}
+.skin-green .sidebar-menu > li > a {
+  color: #C7DDCF;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+}
+.skin-green .sidebar-menu > li:hover > a,
+.skin-green .sidebar-menu > li.menu-open > a {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+}
+.skin-green .sidebar-menu > li.active > a {
+  color: #1A1208;
+  background: var(--deep-orange);
+  border-left-color: var(--deep-orange);
+  font-weight: 700;
+}
+.skin-green .sidebar-menu > li > .treeview-menu {
+  background: rgba(0, 0, 0, .18);
+  margin: 0;
+}
+.skin-green .treeview-menu > li > a { color: #C7DDCF; }
+.skin-green .treeview-menu > li.active > a,
+.skin-green .treeview-menu > li > a:hover { color: var(--deep-orange-hover); }
+.skin-green .sidebar-form { border-radius: 10px; border: 0; }
+.skin-green .sidebar-form input[type="text"],
+.skin-green .sidebar-form .btn { background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* ---------- Titre de page ---------- */
+.content-header > h1 {
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -.01em;
+}
+.content-header > h1 > small { color: var(--deep-muted); font-weight: 500; }
+.content-header > .breadcrumb > li > a { color: var(--deep-muted); }
+
+/* ---------- Boîtes ---------- */
+.box {
+  border-radius: 16px;
+  border: 1px solid var(--deep-line);
+  border-top: 1px solid var(--deep-line);
+  box-shadow: none;
+}
+.box.box-primary, .box.box-info, .box.box-success,
+.box.box-warning, .box.box-danger, .box.box-default {
+  border-top: 1px solid var(--deep-line);
+}
+.box-header { padding: 18px 20px; }
+.box-header.with-border { border-bottom: 1px solid var(--deep-line-soft); }
+.box-title { font-weight: 700; font-size: 18px; }
+.box-footer { border-top: 1px solid var(--deep-line-soft); border-radius: 0 0 16px 16px; background: #F8FAF7; }
+
+/* ---------- Tableaux ---------- */
+.table > thead > tr > th {
+  background: #F8FAF7;
+  color: var(--deep-muted);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: .06em;
+  border-bottom: 1px solid var(--deep-line-soft);
+}
+.table > tbody > tr > td,
+.table > tbody > tr > th { border-top: 1px solid var(--deep-line-soft); vertical-align: middle; }
+.table-hover > tbody > tr:hover { background: #F8FAF7; }
+.table-striped > tbody > tr:nth-of-type(odd) { background: #fff; }
+
+/* ---------- Boutons ---------- */
+.btn { border-radius: 10px; font-weight: 700; }
+.btn-flat { border-radius: 10px; }
+.btn-primary, .btn-primary:focus {
+  background: var(--deep-orange);
+  border-color: var(--deep-orange);
+  color: #1A1208;
+}
+.btn-primary:hover, .btn-primary:active, .btn-primary.active {
+  background: var(--deep-orange-hover);
+  border-color: var(--deep-orange-hover);
+  color: #1A1208;
+}
+.btn-success { background: var(--deep-green-700); border-color: var(--deep-green-700); }
+.btn-success:hover, .btn-success:focus { background: var(--deep-green-900); border-color: var(--deep-green-900); }
+.btn-default { background: #fff; border: 1.5px solid var(--deep-field); color: var(--deep-ink); }
+.btn-default:hover { background: var(--deep-green-100); border-color: var(--deep-green-700); color: var(--deep-green-900); }
+
+/* ---------- Formulaires ---------- */
+.form-control {
+  min-height: 42px;
+  border: 1.5px solid var(--deep-field);
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 14px;
+}
+textarea.form-control { min-height: 96px; }
+.form-control:focus {
+  border-color: var(--deep-green-700);
+  box-shadow: 0 0 0 4px rgba(20, 102, 59, .15);
+}
+.input-group-addon { border: 1.5px solid var(--deep-field); border-radius: 10px; background: #F8FAF7; }
+.control-label { font-weight: 700; color: var(--deep-ink); }
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  border: 1.5px solid var(--deep-field);
+  border-radius: 10px;
+  min-height: 42px;
+}
+.select2-container--default .select2-selection--single { padding-top: 5px; }
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: 40px; }
+.select2-container--default.select2-container--focus .select2-selection--multiple { border-color: var(--deep-green-700); }
+.select2-container--default .select2-results__option--highlighted[aria-selected] { background: var(--deep-green-700); }
+
+/* ---------- Pastilles, pagination ---------- */
+.label { border-radius: 999px; padding: .35em .8em; font-size: 12px; font-weight: 700; }
+.label-success { background: #DFF3E6 !important; color: #0B5A2C; }
+.label-warning { background: #FFEBD2 !important; color: #8A4300; }
+.label-info, .label-primary { background: #E2ECF7 !important; color: #1B4A82; }
+.pagination > li > a, .pagination > li > span { border-radius: 9px; margin: 0 2px; border: 1px solid var(--deep-line); color: var(--deep-ink); }
+.pagination > .active > a, .pagination > .active > span,
+.pagination > .active > a:hover, .pagination > .active > span:hover {
+  background: var(--deep-green-700);
+  border-color: var(--deep-green-700);
+  color: #fff;
+}
+
+/* ==========================================================================
+   SYSTÈME DE BOUTONS
+   Hiérarchie : primaire (orange) > secondaire (contour) > discret (lien)
+   + destructif (rouge). Même hauteur, mêmes états partout.
+   ========================================================================== */
+
+/* Base commune */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-width: 1.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .1s;
+}
+.btn:hover, .btn:focus { text-decoration: none; }
+.btn:active, .btn.active { transform: scale(.98); box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--deep-green-900); outline-offset: 2px; }
+.btn-block { display: flex; width: 100%; }
+.btn > .fa, .btn > .glyphicon { margin: 0; }
+.btn .caret { margin-left: 2px; }
+.btn-group > .btn, .btn-group-vertical > .btn { transform: none; }
+.btn-group + .btn-group, .btn-group + .btn, .btn + .btn-group { margin-left: 8px; }
+
+/* Centrage du contenu (texte + icône) dans tous les types de boutons */
+.btn {
+  text-align: center;
+  vertical-align: middle;
+  gap: 4px;                       /* les libellés Laravel-Admin ont déjà des espaces insécables */
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.btn > .fa, .btn > .glyphicon, .btn > i[class*="fa-"] {
+  display: inline-block;
+  width: 1.2857em;                /* boîte d'icône fixe, comme .fa-fw : l'icône est centrée dans sa boîte */
+  text-align: center;
+  overflow: hidden;               /* masque aussi les &nbsp; placés dans la balise <i> */
+  white-space: nowrap;
+  line-height: 1;
+  flex: none;
+}
+.btn > span, .btn > b { display: inline-flex; align-items: center; line-height: 1.2; }
+.btn > .caret { flex: none; }
+.btn > .badge { margin: 0; }
+input[type="button"].btn, input[type="submit"].btn, input[type="reset"].btn { display: inline-block; line-height: 40px; padding-top: 0; padding-bottom: 0; }
+
+/* Boutons-icônes des boîtes et fenêtres */
+.btn-box-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 8px;
+}
+.btn-box-tool:hover { background: var(--deep-green-100); color: var(--deep-green-900); }
+.close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; line-height: 1; padding: 0; }
+
+/* Pagination : chaque lien est un bouton centré */
+.pagination > li > a, .pagination > li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  line-height: 1;
+}
+
+/* Tailles */
+.btn-xs { min-height: 28px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.btn-lg { min-height: 50px; padding: 0 26px; font-size: 16px; border-radius: 12px; }
+
+/* Primaire : l'action principale de l'écran */
+.btn-primary { box-shadow: 0 1px 0 rgba(0, 0, 0, .06); }
+.btn-primary:hover, .btn-primary:focus { box-shadow: 0 8px 20px rgba(255, 128, 0, .32); transform: translateY(-1px); }
+
+/* Succès / info : action positive secondaire */
+.btn-success, .btn-info { color: #fff; }
+.btn-success:hover, .btn-info:hover { box-shadow: 0 8px 20px rgba(11, 59, 36, .28); transform: translateY(-1px); color: #fff; }
+
+/* Secondaire : contour */
+.btn-default:hover { transform: translateY(-1px); }
+.btn-default:active { background: #D6E8DD; }
+
+/* Attention : contour orange */
+.btn-warning, .btn-warning:focus {
+  background: #fff;
+  border-color: var(--deep-orange);
+  color: #8A4300;
+}
+.btn-warning:hover, .btn-warning:active { background: #FFEBD2; border-color: var(--deep-orange); color: #6B3500; }
+
+/* Destructif : rouge plein, uniquement pour supprimer */
+.btn-danger, .btn-danger:focus { background: #B3261E; border-color: #B3261E; color: #fff; }
+.btn-danger:hover, .btn-danger:active { background: #8E1C16; border-color: #8E1C16; color: #fff; box-shadow: 0 8px 20px rgba(179, 38, 30, .28); }
+
+/* Discret : lien en forme de bouton */
+.btn-link { background: transparent; border-color: transparent; color: var(--deep-green-700); font-weight: 700; }
+.btn-link:hover, .btn-link:focus { background: var(--deep-green-100); color: var(--deep-green-900); text-decoration: none; }
+
+/* Exports et boutons « réseaux » de Laravel-Admin : rendus comme des boutons secondaires */
+body .btn-twitter, body .btn-dropbox, body .btn-github, body .btn-flickr, body .btn-linkedin, body .btn-tumblr,
+body .btn-pinterest, body .btn-google, body .btn-facebook, body .btn-instagram, body .btn-bitbucket,
+body .btn-vk, body .btn-foursquare, body .btn-adn, body .btn-soundcloud, body .btn-openid, body .btn-reddit {
+  background: #fff;
+  border: 1.5px solid var(--deep-field);
+  color: var(--deep-ink);
+}
+body .btn-twitter:hover, body .btn-dropbox:hover, body .btn-github:hover, body .btn-flickr:hover,
+body .btn-linkedin:hover, body .btn-tumblr:hover, body .btn-pinterest:hover, body .btn-google:hover,
+body .btn-facebook:hover, body .btn-instagram:hover, body .btn-bitbucket:hover, body .btn-vk:hover,
+body .btn-foursquare:hover, body .btn-adn:hover, body .btn-soundcloud:hover, body .btn-openid:hover, body .btn-reddit:hover {
+  background: var(--deep-green-100);
+  border-color: var(--deep-green-700);
+  color: var(--deep-green-900);
+}
+
+/* Barre d'outils des listes : « Nouveau » devient l'action principale, « Filtrer » passe en secondaire */
+.box-header .btn-success {
+  background: var(--deep-orange);
+  border-color: var(--deep-orange);
+  color: #1A1208;
+}
+.box-header .btn-success:hover, .box-header .btn-success:focus {
+  background: var(--deep-orange-hover);
+  border-color: var(--deep-orange-hover);
+  color: #1A1208;
+  box-shadow: 0 8px 20px rgba(255, 128, 0, .32);
+}
+.box-header .pull-right > .btn-group > .btn-primary,
+.box-header .pull-right > .btn-primary {
+  background: #fff;
+  border-color: var(--deep-green-700);
+  color: var(--deep-green-700);
+}
+.box-header .pull-right > .btn-group > .btn-primary:hover,
+.box-header .pull-right > .btn-primary:hover { background: var(--deep-green-100); color: var(--deep-green-900); box-shadow: none; }
+
+/* États désactivé */
+.btn[disabled], .btn.disabled, fieldset[disabled] .btn {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Boutons dans les fenêtres modales */
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--deep-line-soft); }
+.modal-footer .btn + .btn { margin-left: 0; }
+.modal-header { border-bottom: 1px solid var(--deep-line-soft); padding: 18px 20px; }
+.modal-title { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; }
+.close { opacity: .6; border-radius: 8px; }
+.close:hover { opacity: 1; }
+
+/* ==========================================================================
+   BOUTONS DES FORMULAIRES
+   Barre d'actions, sous-formulaires, filtres, champs fichier, bascules,
+   boutons accolés aux champs, fenêtres de sélection.
+   ========================================================================== */
+
+/* Barre d'actions du formulaire : Enregistrer = action principale */
+.box > form > .box-footer button[type="submit"].btn-primary,
+.box > form > .box-footer .btn-primary {
+  min-height: 46px;
+  padding: 0 30px;
+  font-size: 15px;
+}
+.box > form > .box-footer button[type="reset"] { min-height: 46px; padding: 0 22px; }
+
+/* « Continuer l'édition » / « Continuer à créer » : puces cliquables */
+.box > form > .box-footer label.pull-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid var(--deep-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.box > form > .box-footer label.pull-right:hover { border-color: var(--deep-green-700); }
+.box > form > .box-footer label.pull-right:has(input:checked) {
+  background: var(--deep-green-100);
+  border-color: var(--deep-green-700);
+  color: var(--deep-green-900);
+  font-weight: 600;
+}
+.box > form > .box-footer label.pull-right .iCheck-helper { cursor: pointer; }
+
+/* Outils en haut du formulaire (Liste, Voir, Supprimer) : secondaires, sauf supprimer */
+.box-header .box-tools .btn-primary {
+  background: #fff;
+  border-color: var(--deep-green-700);
+  color: var(--deep-green-700);
+}
+.box-header .box-tools .btn-primary:hover { background: var(--deep-green-100); color: var(--deep-green-900); box-shadow: none; }
+
+/* Sous-formulaires et listes répétables : ajouter / retirer */
+.form-horizontal .btn.add,
+.form-horizontal .btn[class*="-add"] {
+  background: #fff;
+  border: 1.5px dashed var(--deep-green-700);
+  color: var(--deep-green-700);
+}
+.form-horizontal .btn.add:hover,
+.form-horizontal .btn[class*="-add"]:hover { background: var(--deep-green-100); border-style: solid; color: var(--deep-green-900); box-shadow: none; }
+.form-horizontal .btn.add > .fa-save::before,
+.form-horizontal .btn[class*="-add"] > .fa-save::before { content: "\f067"; }   /* icône « + » à la place de la disquette */
+.form-horizontal .btn.remove,
+.form-horizontal .btn[class*="-remove"] {
+  background: #fff;
+  border-color: #E7B5B1;
+  color: #9A1F18;
+}
+.form-horizontal .btn.remove:hover,
+.form-horizontal .btn[class*="-remove"]:hover { background: #FBE4E2; border-color: #B3261E; color: #8E1C16; box-shadow: none; }
+
+/* Filtres de liste : Rechercher / Réinitialiser alignés */
+.filter-box .box-footer .col-md-8 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.filter-box .box-footer .btn-group { float: none !important; margin: 0 !important; }
+.filter-box .box-footer .btn-info { min-width: 130px; }
+
+/* Boutons accolés aux champs (opérateurs de filtre, sélecteurs de valeur) */
+.input-group-btn > .btn { min-height: 42px; transform: none; box-shadow: none; }
+.input-group-btn:first-child > .btn { border-radius: 10px 0 0 10px; }
+.input-group-btn:last-child > .btn { border-radius: 0 10px 10px 0; }
+.input-group-btn > .btn:hover { transform: none; }
+
+/* Choix par boutons (radio / cases en barre segmentée) */
+.radio-group-toggle, .checkbox-group-toggle { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.radio-group-toggle > .btn, .checkbox-group-toggle > .btn { border-radius: 999px !important; margin: 0 !important; float: none; }
+.radio-group-toggle > .btn.active, .checkbox-group-toggle > .btn.active,
+.radio-group-toggle > .btn.active:hover, .checkbox-group-toggle > .btn.active:hover {
+  background: var(--deep-green-700);
+  border-color: var(--deep-green-700);
+  color: #fff;
+}
+
+/* Champs fichier : actions des vignettes */
+.file-footer-buttons .btn, .btn-kv { min-height: 28px; min-width: 28px; padding: 0 8px; border-radius: 8px; }
+.kv-file-remove:hover, .btn-kv.kv-file-remove:hover { background: #FBE4E2; border-color: #B3261E; color: #B3261E; }
+.kv-file-zoom:hover, .kv-file-upload:hover { background: var(--deep-green-100); border-color: var(--deep-green-700); color: var(--deep-green-900); }
+.file-input .fileinput-remove, .file-input .fileinput-cancel, .file-input .fileinput-upload-button { min-height: 42px; }
+
+/* Listes à double colonne */
+.bootstrap-duallistbox-container .btn { min-height: 34px; padding: 0 12px; }
+
+/* Fenêtres de sélection (relations, sélecteurs de valeur) */
+.modal-footer .btn-primary { min-width: 120px; }
+
+/* Écrans tactiles : cibles de 44 px minimum */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 40px; }
+  .btn-xs { min-height: 34px; padding: 0 12px; }
+}
+
+/* ---------- Listes : colonnes techniques masquées ---------- */
+th.column-created_by, td.column-created_by,
+th.column-updated_by, td.column-updated_by,
+th.column-deleted_by, td.column-deleted_by,
+th.column-updated_at, td.column-updated_at,
+th.column-deleted_at, td.column-deleted_at { display: none; }
+.grid-table td.column-id, .table td.column-id { color: var(--deep-muted); font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   AMÉLIORATIONS VISUELLES (CSS uniquement : aucun comportement modifié)
+   ========================================================================== */
+
+/* Menu utilisateur (en-tête) */
+.skin-green .main-header .navbar .nav .user-menu > .dropdown-menu { border-radius: 14px; border: 1px solid var(--deep-line); box-shadow: 0 14px 40px rgba(11, 59, 36, .16); overflow: hidden; padding: 0; }
+.skin-green .main-header .navbar .nav .user-menu > .dropdown-menu > li.user-header { background: var(--deep-green-900); height: auto; padding: 22px 16px; }
+.skin-green .main-header .navbar .nav .user-menu > .dropdown-menu > li.user-header > p { margin-top: 8px; font-weight: 700; }
+.skin-green .main-header .navbar .nav .user-menu > .dropdown-menu > li.user-footer { background: #F8FAF7; padding: 12px; }
+.skin-green .main-header .navbar .nav .user-menu > .dropdown-menu > li.user-footer .btn-default { min-height: 38px; line-height: 24px; }
+.user-image, .user-header > img { border: 2px solid rgba(255, 255, 255, .6); }
+
+/* Menus déroulants génériques */
+.dropdown-menu { border-radius: 12px; border: 1px solid var(--deep-line); box-shadow: 0 14px 40px rgba(11, 59, 36, .14); padding: 6px; }
+.dropdown-menu > li > a { border-radius: 8px; padding: 8px 12px; font-weight: 500; }
+.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus { background: var(--deep-green-100); color: var(--deep-green-900); }
+
+/* Menu latéral : éléments arrondis (seulement quand il est déplié) */
+body:not(.sidebar-collapse) .skin-green .sidebar-menu > li > a,
+body.skin-green:not(.sidebar-collapse) .sidebar-menu > li > a { margin: 2px 10px; border-radius: 9px; }
+.skin-green .sidebar { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+.skin-green .sidebar-menu > li > a > .fa,
+.skin-green .sidebar-menu > li > a > .glyphicon { width: 22px; text-align: center; }
+
+/* Listes : barre d'outils et actions de ligne */
+.box-header .btn-group > .btn, .box-header > .pull-right > .btn, .box-header .grid-selector-btn { min-height: 38px; }
+.box-header .btn-sm { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.box-header .input-group .form-control { min-height: 38px; }
+.table a.grid-row-edit, .table a.grid-row-delete, .table a.grid-row-view,
+.table td a[class*="grid-row-"] { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; color: var(--deep-muted); transition: background .15s, color .15s; }
+.table td a.grid-row-edit:hover { background: var(--deep-green-100); color: var(--deep-green-700); }
+.table td a.grid-row-view:hover { background: #E2ECF7; color: #1B4A82; }
+.table td a.grid-row-delete:hover { background: #FBE4E2; color: #B3261E; }
+.table td img { border-radius: 8px; }
+.table td .label { white-space: nowrap; }
+.grid-table tr.selected, table tr.selected td { background: #F2F8F4 !important; }
+
+/* Liste vide */
+.empty-grid { padding: 56px 0; text-align: center; color: var(--deep-muted); }
+.empty-grid .fa { color: var(--deep-field); }
+.empty-grid p { margin-top: 14px; font-weight: 600; }
+
+/* Pages de détail */
+.box-show, .box.box-solid.box-default { border-radius: 12px; border: 1px solid var(--deep-line-soft); background: #F8FAF7; box-shadow: none; }
+.box-show .box-body { padding: 12px 16px; }
+.box-show img { max-width: 100%; border-radius: 10px; }
+
+/* Notifications (toastr) */
+#toast-container > div { border-radius: 14px; box-shadow: 0 14px 40px rgba(11, 59, 36, .22); opacity: 1; padding: 16px 16px 16px 50px; font-weight: 600; background-position: 14px center; }
+#toast-container > .toast-success { background-color: var(--deep-green-700); }
+#toast-container > .toast-error { background-color: #B3261E; }
+#toast-container > .toast-info { background-color: var(--deep-green-900); }
+#toast-container > .toast-warning { background-color: var(--deep-orange); color: #1A1208; }
+#toast-container > div:hover { box-shadow: 0 14px 40px rgba(11, 59, 36, .3); }
+
+/* Confirmations (suppression, actions groupées) */
+.swal2-popup { border-radius: 18px; font-family: 'Source Sans 3', system-ui, sans-serif; }
+.swal2-title { font-family: 'Source Serif 4', Georgia, serif; font-weight: 800; }
+.swal2-styled.swal2-confirm { background: var(--deep-green-700) !important; border-radius: 10px; font-weight: 700; }
+.swal2-styled.swal2-cancel { border-radius: 10px; font-weight: 700; }
+
+/* Alertes */
+.alert { border: 0; border-left: 4px solid; }
+.alert-success { background: #DFF3E6; color: #0B5A2C; border-left-color: var(--deep-green-700); }
+.alert-warning { background: #FFEBD2; color: #8A4300; border-left-color: var(--deep-orange); }
+.alert-danger { background: #FBE4E2; color: #9A1F18; border-left-color: #B3261E; }
+.alert-info { background: #E2ECF7; color: #1B4A82; border-left-color: #1B4A82; }
+
+/* Confort de lecture */
+::selection { background: rgba(255, 128, 0, .3); }
+.content { padding: 24px 30px; }
+.content-header { padding: 24px 30px 0; }
+@media (max-width: 767px) { .content { padding: 16px; } .content-header { padding: 16px 16px 0; } }
+.main-footer { padding: 14px 30px; font-size: 13px; }
+
+/* ---------- Divers ---------- */
+.main-footer { border-top: 1px solid var(--deep-line); background: #fff; color: var(--deep-muted); }
+#nprogress .bar { background: var(--deep-orange); }
+#nprogress .peg { box-shadow: 0 0 10px var(--deep-orange), 0 0 5px var(--deep-orange); }
+.alert { border-radius: 12px; }
+.modal-content { border-radius: 16px; border: 0; }
+
+/* ==========================================================================
+   FORMULAIRES (création, modification, filtres)
+   Couvre tous les formulaires générés par Laravel-Admin : le CSS s'applique
+   au balisage commun (.form-horizontal / .form-group / .box-footer), donc
+   aux 50 ressources sans toucher à chaque contrôleur.
+   ========================================================================== */
+
+/* Libellé au-dessus du champ, champ pleine largeur (max 760px) */
+.form-horizontal .form-group {
+  margin: 0 0 22px;
+  display: block;
+}
+.form-horizontal .form-group::after { content: ""; display: table; clear: both; }
+.form-horizontal .form-group > label.control-label {
+  width: 100%;
+  float: none;
+  display: block;
+  text-align: left;
+  padding: 0 0 6px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+.form-horizontal .form-group > [class*="col-"]:not(.control-label) {
+  width: 100%;
+  max-width: 760px;
+  float: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+.form-horizontal .form-group > [class*="col-"] .row { margin-left: -8px; margin-right: -8px; }
+.fields-group { padding: 8px 4px 0; }
+.box-body > .fields-group > [class*="col-md-"] { padding-left: 15px; padding-right: 15px; }
+
+/* Champ obligatoire */
+.asterisk::before, label.asterisk::before { content: "* "; color: #C2410C; font-weight: 800; }
+
+/* Aide et erreurs */
+.help-block { color: var(--deep-muted); font-size: 12px; margin: 6px 0 0; }
+.has-error .form-control,
+.has-error .input-group-addon,
+.has-error .select2-selection { border-color: #B3261E !important; }
+.has-error .control-label,
+.has-error .help-block { color: #9A1F18; }
+.has-error .form-control:focus { box-shadow: 0 0 0 4px rgba(179, 38, 30, .15); }
+label[for="inputError"] { color: #9A1F18; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+
+/* Champs préfixés / suffixés */
+.input-group .form-control:first-child:not(:last-child) { border-radius: 10px 0 0 10px; }
+.input-group .form-control:last-child:not(:first-child) { border-radius: 0 10px 10px 0; }
+.input-group-addon:first-child { border-radius: 10px 0 0 10px; border-right: 0; }
+.input-group-addon:last-child { border-radius: 0 10px 10px 0; border-left: 0; }
+.input-group-addon { color: var(--deep-green-700); }
+.input-group-btn > .btn { min-height: 42px; }
+
+/* Cases à cocher, radios, interrupteurs */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--deep-green-700); }
+.checkbox, .radio { margin-top: 6px; margin-bottom: 6px; }
+.bootstrap-switch { border: 1.5px solid var(--deep-field); border-radius: 999px; }
+.bootstrap-switch .bootstrap-switch-handle-on.bootstrap-switch-primary,
+.bootstrap-switch .bootstrap-switch-handle-on.bootstrap-switch-success { background: var(--deep-green-700); }
+.bootstrap-switch .bootstrap-switch-handle-off.bootstrap-switch-default { background: #EEF1EC; color: var(--deep-muted); }
+
+/* Sélecteurs multiples (tags) */
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: var(--deep-green-100);
+  border: 1px solid rgba(20, 102, 59, .25);
+  color: var(--deep-green-900);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 600;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove { color: var(--deep-green-700); margin-right: 6px; }
+.select2-dropdown { border: 1.5px solid var(--deep-field); border-radius: 10px; overflow: hidden; }
+.select2-container--default .select2-search--dropdown .select2-search__field { border-radius: 8px; border: 1.5px solid var(--deep-field); }
+
+/* Dates */
+.bootstrap-datetimepicker-widget { border-radius: 14px; border: 1px solid var(--deep-line); box-shadow: 0 14px 40px rgba(11, 59, 36, .16); padding: 8px; }
+.bootstrap-datetimepicker-widget table td.active,
+.bootstrap-datetimepicker-widget table td.active:hover { background: var(--deep-green-700); text-shadow: none; border-radius: 8px; }
+.bootstrap-datetimepicker-widget table td.today::before { border-bottom-color: var(--deep-orange); }
+.bootstrap-datetimepicker-widget table td.day:hover,
+.bootstrap-datetimepicker-widget table td span:hover { background: var(--deep-green-100); border-radius: 8px; }
+
+/* Fichiers et images : zone de dépôt */
+.file-input .file-caption { border-radius: 10px; border: 1.5px solid var(--deep-field); box-shadow: none; }
+.file-input .btn-file, .file-input .fileinput-remove, .file-input .fileinput-cancel { border-radius: 10px; }
+.file-input .btn-file { background: var(--deep-green-700); border-color: var(--deep-green-700); color: #fff; }
+.file-input .btn-file:hover { background: var(--deep-green-900); }
+.file-drop-zone { border: 2px dashed var(--deep-field); border-radius: 14px; background: #FAFBF9; margin: 8px 0 0; }
+.file-drop-zone.clickable:hover { border-color: var(--deep-green-700); background: var(--deep-green-100); }
+.file-preview { border: 1.5px solid var(--deep-line); border-radius: 14px; box-shadow: none; padding: 10px; }
+.file-preview-frame { border-radius: 12px; box-shadow: none; border: 1px solid var(--deep-line-soft); }
+.file-thumb-progress .progress-bar { background: var(--deep-green-700); }
+
+/* Onglets de formulaire */
+.nav-tabs-custom { border-radius: 16px; border: 1px solid var(--deep-line); box-shadow: none; overflow: hidden; }
+.nav-tabs-custom > .nav-tabs { background: #F8FAF7; border-bottom: 1px solid var(--deep-line-soft); }
+.nav-tabs-custom > .nav-tabs > li { margin-right: 0; border-top: 3px solid transparent; }
+.nav-tabs-custom > .nav-tabs > li > a { color: var(--deep-muted); font-weight: 600; }
+.nav-tabs-custom > .nav-tabs > li.active { border-top-color: var(--deep-orange); }
+.nav-tabs-custom > .nav-tabs > li.active > a { color: var(--deep-ink); background: #fff; font-weight: 700; }
+.nav-tabs-custom > .tab-content { padding: 24px 20px 8px; }
+
+/* Sous-formulaires répétables (hasMany) */
+[class*="-form fields-group"] {
+  background: #F8FAF7;
+  border: 1px solid var(--deep-line-soft);
+  border-radius: 14px;
+  padding: 18px 18px 4px;
+  margin-bottom: 16px;
+}
+[class*="-form fields-group"] hr { display: none; }
+.form-horizontal hr { border-top-color: var(--deep-line-soft); }
+.form-horizontal h4.pull-right { font-weight: 800; color: var(--deep-green-900); }
+
+/* Barre d'actions : fixée en bas du formulaire */
+.box > form > .box-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid var(--deep-line);
+  box-shadow: 0 -8px 24px rgba(11, 59, 36, .06);
+  border-radius: 0 0 16px 16px;
+}
+.box > form > .box-footer::before,
+.box > form > .box-footer::after { display: none; }
+.box > form > .box-footer > [class*="col-md-"] { float: none; padding: 0; }
+.box > form > .box-footer > [class*="col-md-"]:first-of-type { display: none; }
+.box > form > .box-footer > [class*="col-md-"]:last-of-type {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.box > form > .box-footer .btn-group { float: none !important; }
+.box > form > .box-footer .btn-group.pull-left { margin-right: auto; }
+.box > form > .box-footer label.pull-right { float: none !important; margin: 0 !important; font-weight: 500; color: var(--deep-muted); }
+.box > form > .box-footer .btn { min-height: 44px; padding: 0 22px; }
+.box > form > .box-footer .btn-warning {
+  background: #fff;
+  border: 1.5px solid var(--deep-field);
+  color: var(--deep-ink);
+}
+.box > form > .box-footer .btn-warning:hover { background: var(--deep-green-100); border-color: var(--deep-green-700); }
+.btn-info { background: var(--deep-green-700); border-color: var(--deep-green-700); color: #fff; }
+.btn-info:hover, .btn-info:focus { background: var(--deep-green-900); border-color: var(--deep-green-900); color: #fff; }
+
+/* Filtres de liste */
+.filter-box { background: #F8FAF7; border-radius: 16px 16px 0 0; padding: 18px 20px 4px; }
+.filter-box .form-horizontal .form-group { margin-bottom: 16px; }
+.filter-box .box-body { padding: 0 10px; }
+.filter-box .box-footer { background: transparent; border-top: 0; padding: 4px 10px 16px; }
+.filter-box .box-footer .col-md-2 { display: none; }
+.filter-box .box-footer .col-md-8 { width: 100%; padding: 0; }
+.filter-box .btn-sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+@media (max-width: 767px) {
+  .box > form > .box-footer { padding: 12px 14px; }
+  .box > form > .box-footer > [class*="col-md-"]:last-of-type { justify-content: space-between; }
+  .fields-group { padding-left: 0; padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Source Sans 3 se lit plus petit que la police précédente : taille de base relevée */
+body, .skin-green { font-size: 15px; }
+.form-control, .table { font-size: 15px; }
+.sidebar-menu > li > a { font-size: 15px; }
+
+/* ---- Centrage : compléments (boutons-icônes, listes déroulantes, groupes) ---- */
+.btn { box-sizing: border-box; }
+.btn-group > .btn, .btn-group-vertical > .btn { display: inline-flex; align-items: center; justify-content: center; float: none; }
+.btn-group { display: inline-flex; vertical-align: middle; }
+.btn-group > .btn-group { display: inline-flex; }
+.btn-group > .dropdown-toggle { padding-left: 10px; padding-right: 10px; }
+.btn-group > .btn .caret, .btn.dropdown-toggle .caret { margin: 0 0 0 4px; vertical-align: middle; }
+.btn > .fa:only-child, .btn > .glyphicon:only-child { margin: 0; }
+.btn:has(> .fa:only-child):not(.btn-xs):not(.btn-sm) { min-width: 42px; padding-left: 10px; padding-right: 10px; }
+.btn-xs:has(> .fa:only-child) { min-width: 28px; padding-left: 6px; padding-right: 6px; }
+.btn > .fa, .btn > .glyphicon { top: 0; position: static; }
+.btn > .fa::before, .btn > .glyphicon::before { display: block; line-height: 1; }
+.btn > .glyphicon { height: 1em; }
+.box-header .btn, .box-footer .btn, .modal-footer .btn { vertical-align: middle; }
+
+/* ---- Actions de ligne des tableaux : voir / modifier / supprimer, alignés et centrés ---- */
+.table > tbody > tr > td:has(> a > i.fa-trash),
+.table > tbody > tr > td:has(> a > i.fa-edit),
+.table > tbody > tr > td:has(> a > i.fa-eye) { white-space: nowrap; vertical-align: middle; }
+.table td > a:has(> i.fa-trash),
+.table td > a:has(> i.fa-edit),
+.table td > a:has(> i.fa-eye) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 2px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  vertical-align: middle;
+  line-height: 1;
+  font-size: 15px;
+  text-align: center;
+  color: var(--deep-green-700);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.table td > a:has(> i.fa-trash) > i,
+.table td > a:has(> i.fa-edit) > i,
+.table td > a:has(> i.fa-eye) > i { display: block; margin: 0; padding: 0; width: auto; line-height: 1; font-size: inherit; }
+.table td > a:has(> i.fa-eye):hover, .table td > a:has(> i.fa-edit):hover { background: var(--deep-green-100); border-color: var(--deep-green-700); color: var(--deep-green-900); }
+.table td > a:has(> i.fa-trash) { color: #B3261E; }
+.table td > a:has(> i.fa-trash):hover { background: #FBE4E2; border-color: #B3261E; color: #8E1C16; }
+
+/* ---- Miniatures d'images dans les tableaux ---- */
+.grid-thumb { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin: 2px 4px 2px 0; }
+.grid-thumb img.img-thumbnail { width: auto; height: auto; max-width: 72px; max-height: 52px; object-fit: cover; padding: 2px; border-radius: 8px; border: 1px solid var(--deep-line, #DDE3DC); background: #fff; display: block; }
+.grid-thumb.is-broken { width: 52px; height: 40px; border-radius: 8px; background: #F0F2EE; color: #8A968F; }
+.grid-thumb.is-broken::before { content: "\f03e"; font-family: FontAwesome; font-size: 18px; }
+td img.img.img-thumbnail { border-radius: 8px; object-fit: cover; }
+
+/* ---- Menu latéral : sous-groupes imbriqués (ex. Textes & Documents > CNCSEP) ---- */
+.skin-green .treeview-menu .treeview-menu { background: rgba(0, 0, 0, .16); padding-left: 0; margin: 2px 0 4px; border-radius: 8px; }
+.skin-green .treeview-menu > li.treeview > a { color: #E4F1E9; font-weight: 700; }
+.skin-green .treeview-menu > li.treeview > a > .fa:first-child { width: 20px; text-align: center; }
+.skin-green .treeview-menu .treeview-menu > li > a { padding-left: 34px; font-size: 14px; }
+.skin-green .treeview-menu > li > a { display: flex; align-items: center; gap: 8px; line-height: 1.3; white-space: normal; padding-top: 8px; padding-bottom: 8px; }
+.skin-green .treeview-menu > li > a > .fa { flex: none; }
+.skin-green .treeview-menu > li > a > .pull-right { margin-left: auto; }
+
+/* ---- Champ « Importer une liste » au-dessus des tableaux ---- */
+.import-champ { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px; background: var(--deep-green-100, #E4F1E9); border-bottom: 1px solid var(--deep-line, #DDE3DC); }
+.import-champ label { margin: 0; font-weight: 700; color: var(--deep-green-900, #0B3B24); }
+.import-champ input[type="file"] { flex: 1 1 260px; max-width: 420px; background: #fff; border: 1.5px solid var(--deep-field, #C9D2C8); border-radius: 10px; padding: 7px 10px; font-size: 14px; }
