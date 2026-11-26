@@ -40,8 +40,15 @@ class Mission extends Model
 		'titre',
 		'description',
 		'image',
+		'article',
 		'created_by',
 		'updated_by',
 		'deleted_by'
 	];
+
+	/** La colonne « article » n'accepte pas NULL : un article vide est enregistré comme texte vide. */
+	public function setArticleAttribute($valeur)
+	{
+		$this->attributes['article'] = $valeur ?? '';
+	}
 }

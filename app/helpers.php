@@ -62,3 +62,40 @@ if (!function_exists('txt_choix')) {
         return $out;
     }
 }
+
+if (!function_exists('actualite_image')) {
+    /** URL de l'image d'une actualité (null s'il n'y en a pas). */
+    function actualite_image($a): ?string
+    {
+        $g = $a->galerie;
+        if (is_string($g) && $g !== '' && $g[0] === '[') { $g = json_decode($g, true); }
+        if (is_array($g)) { $g = collect($g)->filter(fn($x) => is_string($x) && $x !== '')->first(); }
+        $f = trim((string) ($g ?: $a->image_url), " \t\n\r\0\x0B\"");
+        if ($f === '') { return null; }
+        if (preg_match('~^(https?:)?//~i', $f)) { return $f; }
+        $f = preg_replace('~^/?(public/)?(uploads/)?~', '', ltrim($f, '/'));
+        return url('uploads/' . implode('/', array_map('rawurlencode', explode('/', $f))));
+    }
+}
+
+if (!function_exists('admin_menu_visible')) {
+    /**
+     * Visibilité d'une entrée du menu d'administration.
+     * - onglet : rôles autorisés et permission liée (voir PermissionsPlateformeSeeder) ;
+     * - groupe : visible seulement si au moins un de ses onglets l'est.
+     */
+    function admin_menu_visible(array $item): bool
+    {
+        $user = \Encore\Admin\Facades\Admin::user();
+        if (!$user) { return false; }
+
+        if (isset($item['children'])) {
+            foreach ($item['children'] as $enfant) {
+                if (admin_menu_visible($enfant)) { return true; }
+            }
+            return false;
+        }
+        return $user->visible(\Illuminate\Support\Arr::get($item, 'roles', []))
+            && $user->can(\Illuminate\Support\Arr::get($item, 'permission'));
+    }
+}

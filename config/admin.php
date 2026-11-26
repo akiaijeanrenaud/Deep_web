@@ -22,7 +22,7 @@ return [
     | `img` tag, eg '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo' => '<b>DEEP</b> Admin',
+    'logo' => '<span class="admin-logo-box"><img src="/FRONTEND/images/logo-deep-etfp.png" alt="DEEP-ETFP"></span>',
 
     /*
     |--------------------------------------------------------------------------
@@ -34,7 +34,7 @@ return [
     | '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo-mini' => '<b>DE</b>',
+    'logo-mini' => '<span class="admin-logo-box admin-logo-box-mini"><img src="/FRONTEND/images/logo-deep-etfp.png" alt="DEEP-ETFP"></span>',
 
     /*
     |--------------------------------------------------------------------------

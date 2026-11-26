@@ -17,6 +17,14 @@
         ['titre' => $domaine->titre_edition_decision ?? null,      'texte' => $domaine->sous_titre_edition_decision ?? ''],
     ], fn($d) => !empty($d['titre'])) : [];
     $urlImage = fn($f) => url('uploads/' . implode('/', array_map('rawurlencode', explode('/', ltrim((string) $f, '/')))));
+
+    // Toutes les missions sont présentées de la même façon (comme les actualités) : celles qui ont un article d'abord,
+    // les plus récentes en tête. Sans article, c'est la description de la mission qui sert de texte.
+    $texteMission = fn($m) => trim(strip_tags((string) ($m->article ?: $m->description)));
+    $dateMission = fn($m) => ($x = $m->updated_at ?: $m->created_at) ? \Carbon\Carbon::parse($x)->locale('fr') : null;
+    $ordonnees = $liste->sortByDesc(fn($m) => (trim(strip_tags((string) $m->article)) !== '' ? '1' : '0') . '|' . ($m->updated_at ?: $m->created_at))->values();
+    $vedette = $ordonnees->first();
+    $autresMissions = $ordonnees->slice(1)->values();
 @endphp
 
 @include('partials.page-hero', [
@@ -26,36 +34,55 @@
     'fil'         => [txt('page.accueil', 'Accueil') => url('/'), txt('missions.titre', 'Nos missions') => ''],
 ])
 
-<section class="block" aria-labelledby="missions-titre">
+<section class="block" id="missions" aria-labelledby="missions-titre">
   <div class="wrap">
-    <div class="block-head">
+    <div class="block-head" style="margin-bottom:22px">
       <span class="eyebrow">{{ txt('missions.liste_surtitre', 'Ce que nous faisons') }}</span>
       <h2 class="section-title" id="missions-titre">{{ txt('missions.liste_titre', 'Nos différentes missions') }}</h2>
       <p class="lead">{{ txt('missions.liste_texte', 'Découvrez l\'ensemble des services et missions assurés par la DEEP, de l\'ouverture au suivi des établissements.') }}</p>
     </div>
 
-    @if($liste->isNotEmpty())
-      <div class="cards">
-        @foreach($liste as $mission)
-          <article class="card-x">
-            <div class="cx-img">
-              <span class="cx-num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-              @if($mission->image)<img src="{{ $urlImage($mission->image) }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">@endif
-            </div>
-            <div class="cx-body">
-              <h3>{{ $mission->titre }}</h3>
-              <p>{{ \Illuminate\Support\Str::limit($mission->description, 130) }}</p>
-              <button type="button" class="cx-more" data-dialog="mission-{{ $mission->id }}">{{ txt('missions.en_savoir_plus', 'En savoir plus') }} <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
-            </div>
-          </article>
-        @endforeach
-      </div>
+    @if($vedette)
+      @php $vd = $dateMission($vedette); @endphp
+      <article class="news-feature">
+        <a class="nf-img" href="{{ route('missions.article', $vedette->id) }}" aria-hidden="true" tabindex="-1">
+          @if($vedette->image)<img src="{{ $urlImage($vedette->image) }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">@endif
+        </a>
+        <div class="nf-body">
+          <div class="nf-meta">
+            @if($vd && $vd->gt(now()->subDays(14)))<span class="tag-new">{{ txt('missions.nouveau', 'Nouveau') }}</span>@endif
+            @if($vd)<time datetime="{{ $vd->toDateString() }}"><i class="fa fa-calendar" aria-hidden="true"></i> {{ $vd->translatedFormat('j F Y') }}</time>@endif
+          </div>
+          <h3><a href="{{ route('missions.article', $vedette->id) }}">{{ $vedette->titre }}</a></h3>
+          <p>{{ \Illuminate\Support\Str::limit($texteMission($vedette), 260) }}</p>
+          <a href="{{ route('missions.article', $vedette->id) }}" class="btn btn-g">{{ txt('missions.lire_article', "Lire l'article") }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      @if($autresMissions->isNotEmpty())
+        <div class="block-head" style="margin:40px 0 20px">
+          <h2 class="section-title" style="font-size:clamp(24px,3vw,32px)">{{ txt('missions.toutes_missions', 'Toutes nos missions') }}</h2>
+        </div>
+        <div class="cards">
+          @foreach($autresMissions as $m)
+            @php $d = $dateMission($m); @endphp
+            <article class="card-x">
+              <div class="cx-img">@if($m->image)<img src="{{ $urlImage($m->image) }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">@endif</div>
+              <div class="cx-body">
+                @if($d)<time class="doc-meta" datetime="{{ $d->toDateString() }}"><i class="fa fa-calendar" aria-hidden="true"></i>&nbsp;{{ $d->translatedFormat('j F Y') }}</time>@endif
+                <h3>{{ $m->titre }}</h3>
+                <p>{{ \Illuminate\Support\Str::limit($texteMission($m), 130) }}</p>
+                <a class="cx-more" href="{{ route('missions.article', $m->id) }}">{{ txt('missions.lire_article', "Lire l'article") }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </article>
+          @endforeach
+        </div>
+      @endif
     @elseif(count($repli))
       <div class="cards">
         @foreach($repli as $item)
           <article class="card-x">
             <div class="cx-body">
-              <span class="cx-num" style="position:static;align-self:flex-start">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
               <h3>{{ $item['titre'] }}</h3>
               @if($item['texte'])<p>{{ $item['texte'] }}</p>@endif
             </div>
@@ -67,16 +94,4 @@
     @endif
   </div>
 </section>
-
-@foreach($liste as $mission)
-  <dialog class="modal modal-actu" id="mission-{{ $mission->id }}" aria-labelledby="mission-t-{{ $mission->id }}">
-    <button type="button" class="modal-close" data-close aria-label="Fermer"><i class="fa fa-xmark" aria-hidden="true"></i></button>
-    @if($mission->image)<div class="ma-img"><img src="{{ $urlImage($mission->image) }}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>@endif
-    <div class="ma-body">
-      <span class="ma-date">{{ txt('missions.mission_n', 'Mission') }} {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-      <h3 id="mission-t-{{ $mission->id }}">{{ $mission->titre }}</h3>
-      <div class="ma-text" style="border-top:0;padding-top:0">{!! nl2br(e($mission->description)) !!}</div>
-    </div>
-  </dialog>
-@endforeach
 @endsection

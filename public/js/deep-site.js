@@ -14,7 +14,7 @@
     nav.querySelectorAll('a[data-sub]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        if (window.innerWidth < 992) a.parentElement.classList.toggle('open');
+        if (window.innerWidth < 1181) a.parentElement.classList.toggle('open');
       });
     });
     document.addEventListener('click', function (e) {
@@ -31,7 +31,6 @@
   var closeFlash = function () { if (flash) { flash.remove(); flash = null; } };
   var fc = document.getElementById('flashClose');
   if (fc) fc.addEventListener('click', closeFlash);
-  if (flash) setTimeout(closeFlash, 15000);
 
   /* En-tête et retour en haut */
   var header = document.getElementById('header');

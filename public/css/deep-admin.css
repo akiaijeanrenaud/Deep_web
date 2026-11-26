@@ -805,3 +805,167 @@ td img.img.img-thumbnail { border-radius: 8px; object-fit: cover; }
 .import-champ { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 18px; background: var(--deep-green-100, #E4F1E9); border-bottom: 1px solid var(--deep-line, #DDE3DC); }
 .import-champ label { margin: 0; font-weight: 700; color: var(--deep-green-900, #0B3B24); }
 .import-champ input[type="file"] { flex: 1 1 260px; max-width: 420px; background: #fff; border: 1.5px solid var(--deep-field, #C9D2C8); border-radius: 10px; padding: 7px 10px; font-size: 14px; }
+
+/* ---- Logo DEEP-ETFP dans l'en-tête de l'administration (carré blanc aux coins arrondis) ---- */
+.skin-green .main-header .logo { display: flex; align-items: center; justify-content: center; padding: 0; }
+.skin-green .main-header .logo > .logo-lg { display: flex; align-items: center; justify-content: center; line-height: 1; }
+/* le mini-logo reste masqué (règle AdminLTE) tant que le menu n'est pas replié */
+.skin-green .main-header .logo > .logo-mini { align-items: center; justify-content: center; line-height: 1; }
+/* menu replié : AdminLTE affiche .logo-mini ; on neutralise ses marges pour centrer le carré */
+.sidebar-mini.sidebar-collapse .main-header .logo > .logo-mini { margin: 0 !important; width: 100%; display: flex; }
+.admin-logo-box { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; padding: 5px; background: #fff; border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, .22); }
+.admin-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.admin-logo-box-mini { width: 40px; height: 40px; padding: 4px; border-radius: 11px; }
+
+/* ---- Logo de l'en-tête : en-tête un peu plus haut pour que le logo soit entier et lisible ---- */
+@media (min-width: 768px) {
+  .skin-green .main-header .logo { height: 68px; line-height: 1; padding: 0; }
+  .skin-green .main-header .navbar { min-height: 68px; }
+  .skin-green .main-header .navbar .sidebar-toggle { height: 68px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+  .skin-green .main-header .navbar-custom-menu > .navbar-nav > li > a { height: 68px; display: flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+  .skin-green .main-header .navbar .navbar-custom-menu .user-menu > a { padding: 0 14px; gap: 8px; }
+  .skin-green .main-header .navbar .navbar-custom-menu .user-menu > a .user-image { float: none; margin: 0; }
+  .admin-logo-box { width: 58px; height: 58px; padding: 5px; border-radius: 15px; }
+  .admin-logo-box-mini { width: 44px; height: 44px; padding: 4px; border-radius: 12px; }
+}
+@media (max-width: 767px) {
+  .admin-logo-box { width: 44px; height: 44px; padding: 4px; border-radius: 12px; }
+}
+.admin-logo-box img { image-rendering: auto; }
+
+/* Le menu latéral commence sous l'en-tête agrandi (sinon son premier bloc passe derrière le logo) */
+@media (min-width: 768px) {
+  .skin-green .main-sidebar, .skin-green .left-side { padding-top: 68px; }
+}
+
+/* ---- Logo : réglage final (en-tête 72 px, carré 60 px, version repliée 38 px) ---- */
+@media (min-width: 768px) {
+  .skin-green .main-header .logo { height: 72px; }
+  .skin-green .main-header .navbar { min-height: 72px; }
+  .skin-green .main-header .navbar .sidebar-toggle { height: 72px; }
+  .skin-green .main-header .navbar-custom-menu > .navbar-nav > li > a { height: 72px; }
+  .skin-green .main-sidebar, .skin-green .left-side { padding-top: 72px; }
+  .admin-logo-box { width: 62px; height: 62px; padding: 5px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+  .admin-logo-box-mini { width: 38px; height: 38px; padding: 3px; border-radius: 10px; }
+}
+/* Libellés longs du menu : ne passent plus sous la flèche */
+.skin-green .sidebar-menu > li > a { padding-right: 34px; white-space: normal; line-height: 1.3; }
+
+/* ---- Logo : version compacte (en-tête 56 px, carré 42 px) ---- */
+@media (min-width: 768px) {
+  .skin-green .main-header .logo { height: 56px; }
+  .skin-green .main-header .navbar { min-height: 56px; }
+  .skin-green .main-header .navbar .sidebar-toggle { height: 56px; }
+  .skin-green .main-header .navbar-custom-menu > .navbar-nav > li > a { height: 56px; }
+  .skin-green .main-sidebar, .skin-green .left-side { padding-top: 56px; }
+  .admin-logo-box { width: 44px; height: 44px; padding: 3px; border-radius: 12px; border: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, .22); }
+  .admin-logo-box-mini { width: 34px; height: 34px; padding: 2px; border-radius: 9px; }
+}
+@media (max-width: 767px) {
+  .admin-logo-box { width: 40px; height: 40px; padding: 3px; border-radius: 11px; }
+}
+
+/* Téléphone : un seul logo (le grand), même si le menu est enregistré comme « replié » */
+@media (max-width: 767px) {
+  .skin-green .main-header .logo > .logo-mini { display: none !important; }
+  .skin-green .main-header .logo > .logo-lg { display: flex !important; }
+}
+
+/* Logo aligné à gauche, juste au-dessus de la photo de l'utilisateur (menu déplié, ordinateur) */
+@media (min-width: 768px) {
+  .skin-green .main-header .logo > .logo-lg { width: 100%; justify-content: flex-start; padding-left: 10px; }
+  .admin-logo-box { width: 45px; height: 45px; }
+}
+.admin-logo-box.admin-logo-box-mini { width: 34px; height: 34px; padding: 2px; border-radius: 9px; }
+
+/* ==========================================================================
+   Actions de ligne des tableaux : bouton « ⋮ » et menu Modifier / Voir / Supprimer
+   (centrés dans leur cadre, y compris au clic)
+   ========================================================================== */
+td.column-__actions__, th.column-__actions__ { text-align: center; width: 76px; white-space: nowrap; vertical-align: middle; }
+.grid-dropdown-actions { position: relative; display: inline-block; vertical-align: middle; }
+
+/* Bouton déclencheur : carré arrondi, icône exactement au centre */
+.grid-dropdown-actions > a.dropdown-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0 !important;
+  margin: 0;
+  border-radius: 11px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--deep-green-700);
+  line-height: 1;
+  text-decoration: none;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.grid-dropdown-actions > a.dropdown-toggle > i { display: block; width: auto; margin: 0; padding: 0; font-size: 17px; line-height: 1; text-align: center; }
+.grid-dropdown-actions > a.dropdown-toggle:hover { background: var(--deep-green-100); border-color: var(--deep-green-100); }
+.grid-dropdown-actions > a.dropdown-toggle:active { transform: none; }
+.grid-dropdown-actions > a.dropdown-toggle:focus { outline: none; }
+.grid-dropdown-actions > a.dropdown-toggle:focus-visible { box-shadow: 0 0 0 3px rgba(255, 128, 0, .45); }
+.grid-dropdown-actions.open > a.dropdown-toggle { background: var(--deep-green-700); border-color: var(--deep-green-700); color: #fff; box-shadow: 0 0 0 4px rgba(20, 102, 59, .16); }
+
+/* Menu : panneau arrondi aligné sous le bouton, lignes de même hauteur */
+.grid-dropdown-actions > .dropdown-menu {
+  left: auto !important;
+  right: 0 !important;
+  top: calc(100% + 8px) !important;
+  min-width: 176px !important;
+  margin: 0;
+  padding: 6px !important;
+  border: 1px solid var(--deep-line) !important;
+  border-radius: 14px !important;
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(11, 59, 36, .20) !important;
+  text-align: left;
+}
+.grid-dropdown-actions > .dropdown-menu > li { margin: 0; padding: 0; list-style: none; }
+.grid-dropdown-actions > .dropdown-menu > li > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--deep-ink);
+  text-decoration: none;
+  transition: background .12s, color .12s;
+}
+.grid-dropdown-actions > .dropdown-menu > li > a::before {
+  content: "\f06e";                       /* œil : Voir */
+  font-family: FontAwesome;
+  font-weight: normal;
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--deep-green-700);
+}
+.grid-dropdown-actions > .dropdown-menu > li > a[href$="/edit"]::before { content: "\f040"; }   /* crayon : Modifier */
+.grid-dropdown-actions > .dropdown-menu > li > a[data-_key]::before { content: "\f1f8"; color: #B3261E; }   /* corbeille : Supprimer */
+.grid-dropdown-actions > .dropdown-menu > li > a:hover,
+.grid-dropdown-actions > .dropdown-menu > li > a:focus { background: var(--deep-green-100); color: var(--deep-green-900); outline: none; }
+.grid-dropdown-actions > .dropdown-menu > li > a[data-_key] { color: #B3261E; }
+.grid-dropdown-actions > .dropdown-menu > li > a[data-_key]:hover,
+.grid-dropdown-actions > .dropdown-menu > li > a[data-_key]:focus { background: #FBE4E2; color: #8E1C16; }
+.grid-dropdown-actions > .dropdown-menu > li:has(> a[data-_key]) { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--deep-line); }
+
+
+/* Corrections : lignes de même hauteur, bouton aligné avec le texte, éléments du menu pleine largeur */
+.box-body .table > tbody > tr > td { vertical-align: middle; }
+td.column-__actions__ { padding-top: 6px; padding-bottom: 6px; }
+.grid-dropdown-actions { display: flex; justify-content: center; align-items: center; }
+.grid-dropdown-actions > a.dropdown-toggle { width: 36px; height: 36px; }
+.grid-dropdown-actions > .dropdown-menu > li > a,
+.table td .grid-dropdown-actions .dropdown-menu a[class*="grid-row-"] { width: 100%; height: auto; min-height: 42px; border-radius: 9px; color: inherit; }
+.grid-dropdown-actions > .dropdown-menu > li > a[data-_key] { color: #B3261E; }
+
+.grid-dropdown-actions > .dropdown-menu > li > a, .table td .grid-dropdown-actions .dropdown-menu a[class*="grid-row-"] { justify-content: flex-start; text-align: left; }

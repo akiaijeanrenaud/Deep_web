@@ -735,7 +735,7 @@ dialog.modal:not([open]) { display: none; }
 .data-table td { padding: 14px 18px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
 .data-table tr:last-child td { border-bottom: 0; }
 .data-table tbody tr:hover { background: #FAFCFA; }
-.data-table .num { width: 64px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.data-table .col-n { width: 64px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .data-table .nom { font-weight: 700; }
 .data-table a { color: var(--g700); font-weight: 600; }
 .data-table a:hover { text-decoration: underline; }
@@ -792,7 +792,7 @@ dialog.modal:not([open]) { display: none; }
   .data-table tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .data-table td { border: 0; padding: 4px 0; display: flex; gap: 10px; align-items: baseline; }
   .data-table td::before { content: attr(data-label); flex: none; width: 110px; font: 700 12px var(--font-b); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-  .data-table td.num { display: none; }
+  .data-table td.col-n { display: none; }
   .data-table td.nom { font-size: 17px; }
   .data-table td.nom::before { display: none; }
 }
@@ -809,3 +809,78 @@ dialog.modal:not([open]) { display: none; }
   .card-x:hover, .hub-tile:hover { transform: none; box-shadow: none; }
   .card-x:hover .cx-img img { transform: none; }
 }
+
+/* ---------- Page détail d'une actualité ---------- */
+.article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+.article-img { margin: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--g100); box-shadow: var(--shadow); }
+.article-img img { width: 100%; height: auto; display: block; max-height: 520px; object-fit: cover; }
+.article-lead { font-family: var(--font-d); font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; font-weight: 600; color: var(--ink); margin-bottom: 18px; }
+.article .prose { font-size: 17.5px; }
+.article-side { position: sticky; top: 100px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.article-side h2 { font-size: 20px; }
+.side-list { display: flex; flex-direction: column; gap: 4px; }
+.side-list a { display: flex; gap: 12px; align-items: center; padding: 8px; margin: 0 -8px; border-radius: 12px; }
+.side-list a:hover { background: var(--g50); }
+.side-thumb { flex: none; width: 76px; height: 58px; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(135deg, var(--g100) 0 10px, #D6E8DD 10px 20px); }
+.side-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.side-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.side-txt strong { font-size: 15px; line-height: 1.3; }
+.side-txt small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+@media (max-width: 991px) {
+  .article-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .article-side { position: static; }
+}
+
+/* Menu à 8 entrées : resserré entre 992 et 1260 px pour tenir sur une ligne */
+@media (min-width: 992px) and (max-width: 1260px) {
+  .header .wrap { gap: 14px; }
+  .nav > ul > li > a { padding: 0 9px; font-size: 14.5px; }
+  .header-cta { padding: 0 14px; }
+}
+
+/* ---------- Flash info : clignotement ---------- */
+@keyframes flashBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes flashFond { 0%, 100% { background-color: #fff; } 50% { background-color: #FFEFD9; } }
+.flash { animation: flashFond 1.6s ease-in-out infinite; }
+.flash-badge { animation: flashBlink 1.1s ease-in-out infinite; }
+.flash-item a, .flash-item > span { animation: flashBlink 1.6s ease-in-out infinite; }
+/* On laisse le temps de lire et de cliquer : le clignotement s'arrête au survol ou au clavier */
+.flash:hover, .flash:hover *, .flash:focus-within, .flash:focus-within * { animation-play-state: paused; }
+.flash:hover .flash-item a, .flash:focus-within .flash-item a, .flash:hover .flash-badge { opacity: 1; }
+
+/* Libellé de champ : texte et étoile sur la même ligne */
+.fld .lbl { display: block; }
+.fld .lbl .req { margin-left: 2px; }
+
+/* ---------- Menu à 8 entrées : une seule ligne, puis menu déroulant sur écrans moyens ---------- */
+.nav > ul > li > a { white-space: nowrap; }
+.header .wrap { max-width: 1320px; }
+@media (min-width: 1181px) and (max-width: 1400px) {
+  .header .wrap { gap: 16px; }
+  .nav > ul > li > a { padding: 0 9px; font-size: 14.5px; gap: 5px; }
+  .header-cta { padding: 0 14px; }
+}
+@media (min-width: 992px) and (max-width: 1180px) {
+  /* même comportement que sur tablette : bouton menu + liste déroulante */
+  .burger { display: inline-flex; margin-left: auto; }
+  .header-cta { display: none; }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; margin: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); max-height: 0; overflow: hidden; visibility: hidden; transition: max-height .3s ease, visibility .3s; }
+  .nav.open { max-height: 80vh; overflow-y: auto; visibility: visible; }
+  .nav > ul { flex-direction: column; align-items: stretch; gap: 0; padding: 12px max(16px, env(safe-area-inset-left)); }
+  .nav > ul > li > a { width: 100%; justify-content: space-between; min-height: 48px; }
+  .nav .sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-left: 3px solid var(--g100); border-radius: 0; margin: 0 0 6px 14px; padding: 0 0 0 6px; display: none; }
+  .nav li.open > .sub { display: block; }
+  .nav li:hover > .sub { opacity: 1; }
+}
+
+/* ---------- Colonne N° des tableaux : pastilles rondes ---------- */
+.data-table th.col-n, .data-table td.col-n { width: 76px; text-align: center; padding-left: 14px; padding-right: 14px; }
+.n-badge, .data-table .rank { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; min-width: 34px; border-radius: 50%; background: var(--g100); color: var(--g900); font: 800 13.5px/1 var(--font-b); font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1.5px rgba(20, 102, 59, .18); }
+.data-table .rank.top { background: var(--o); color: #1A1208; box-shadow: 0 2px 6px rgba(255, 128, 0, .35); }
+.data-table tbody tr:hover .n-badge { background: var(--g700); color: #fff; }
+.data-table tbody tr:hover .rank:not(.top) { background: var(--g700); color: #fff; }
+@media (min-width: 761px) { .data-table td.col-n { vertical-align: middle; } }
+/* ---------- Pastilles de code des tableaux (ETB-001, chef-lieu…) ---------- */
+.data-table .badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 11px; border-radius: 999px; background: #fff; border: 1.5px solid var(--g100); color: var(--g700); font: 700 12.5px/1 var(--font-b); letter-spacing: .05em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+.data-table .badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--o); }
+.data-table tbody tr:hover .badge { border-color: var(--o); color: var(--g900); background: var(--o-soft, #FFF1E0); }

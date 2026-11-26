@@ -43,7 +43,7 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th class="num">N°</th>
+              <th class="col-n">N°</th>
               <th>{{ txt('annuaire.col_etablissement', 'Établissement') }}</th>
               <th>{{ txt('annuaire.col_code', 'Code') }}</th>
               <th>{{ txt('annuaire.col_dr', 'Direction régionale') }}</th>
@@ -54,7 +54,7 @@
             @foreach($etablissements as $e)
               @php $dr = $e->directions_regionale; @endphp
               <tr>
-                <td class="num">{{ $debut + $loop->iteration }}</td>
+                <td class="col-n"><span class="n-badge">{{ $debut + $loop->iteration }}</span></td>
                 <td class="nom" data-label="{{ txt('annuaire.col_etablissement', 'Établissement') }}">{{ $e->nom }}</td>
                 <td data-label="{{ txt('annuaire.col_code', 'Code') }}">@if($e->code)<span class="badge">{{ $e->code }}</span>@else — @endif</td>
                 <td data-label="{{ txt('annuaire.col_dr', 'Direction régionale') }}">{{ $dr->chef_lieu ?? ($dr->libelle ?? '—') }}</td>

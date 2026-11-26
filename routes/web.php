@@ -55,6 +55,10 @@ Route::get('/communiques/{id}/telecharger', [\App\Http\Controllers\CommuniqueFic
     ->whereNumber('id')
     ->name('communiques.telecharger');
 
+// Actualités : liste complète et détail (table « actualites »)
+Route::get('/actualites', [\App\Http\Controllers\ActualitePublicController::class, 'index'])->name('actualites.index');
+Route::get('/actualites/{id}', [\App\Http\Controllers\ActualitePublicController::class, 'show'])->whereNumber('id')->name('actualites.show');
+
 // Route pour la soumission du formulaire de rendez-vous
 Route::post('/rendez-vous', [RendezVousController::class, 'store'])->name('rendez-vous.store');
 
@@ -62,6 +66,7 @@ Route::post('/rendez-vous', [RendezVousController::class, 'store'])->name('rende
 Route::middleware('web')->group(function () {
     // Routes pour les missions
     Route::get('/nos-missions', [MissionsController::class, 'index'])->name('missions.index');
+    Route::get('/nos-missions/{id}', [MissionsController::class, 'article'])->whereNumber('id')->name('missions.article');
 
     // Routes pour l'organisation
     Route::get('/organisation-deep', [OrganisationController::class, 'index'])->name('organisation.index');

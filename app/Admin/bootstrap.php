@@ -117,3 +117,39 @@ Encore\Admin\Admin::script(str_replace('__ADMIN__', '/' . trim(config('admin.rou
 })();
 JS
 ));
+
+// Menu d'actions des tableaux (Modifier / Voir / Supprimer) :
+//  - libellé « Voir » (la traduction « Affiche » sert aussi à « Affiche 20 lignes ») et retrait du style en ligne imposé par Laravel-Admin ;
+//  - le menu est positionné à l'écran (position fixe) : il n'est plus rogné par le cadre du tableau, et s'ouvre vers le haut s'il manque de place en bas.
+Encore\Admin\Admin::script(<<<'JS'
+(function () {
+    function preparer() {
+        $('.grid-dropdown-actions .dropdown-menu').removeAttr('style');
+        $('.grid-dropdown-actions .dropdown-menu > li > a').each(function () {
+            if ($.trim($(this).text()) === 'Affiche') { $(this).text('Voir'); }
+        });
+    }
+    function placer($groupe) {
+        var $menu = $groupe.children('.dropdown-menu');
+        var bouton = $groupe.children('.dropdown-toggle')[0];
+        if (!$menu.length || !bouton) return;
+        var r = bouton.getBoundingClientRect();
+        var h = $menu.outerHeight();
+        var haut = (r.bottom + 8 + h > window.innerHeight - 8 && r.top - 8 - h > 8) ? r.top - 8 - h : r.bottom + 8;
+        var fixe = function (nom, valeur) { $menu[0].style.setProperty(nom, valeur, 'important'); };
+        fixe('position', 'fixed');
+        fixe('left', 'auto');
+        fixe('bottom', 'auto');
+        fixe('top', Math.round(haut) + 'px');
+        fixe('right', Math.max(8, Math.round(window.innerWidth - r.right)) + 'px');
+    }
+    preparer();
+    $(document).on('pjax:complete', preparer);
+    $(document).on('shown.bs.dropdown', '.grid-dropdown-actions', function () { placer($(this)); });
+    $(window).on('scroll resize', function () { $('.grid-dropdown-actions.open').removeClass('open'); });
+    if (window.MutationObserver) {
+        new MutationObserver(function () { preparer(); }).observe(document.body, { childList: true, subtree: true });
+    }
+})();
+JS
+);

@@ -30,6 +30,7 @@
           <li><a href="{{ txt_lien("nav.lien_accueil", "/") }}">{{ txt("nav.accueil", "Accueil") }}</a></li>
           <li><a href="{{ txt_lien("pied.lien_apropos", route("missions.index", [], false)) }}">{{ txt("nav.apropos", "À propos") }}</a></li>
           <li><a href="{{ txt_lien("pied.lien_activites", route("cncsep.index", [], false)) }}">{{ txt("nav.activites", "Nos activités") }}</a></li>
+          <li><a href="{{ txt_lien("pied.lien_actualites", route("actualites.index", [], false)) }}">{{ txt("nav.actualites", "Actualités") }}</a></li>
           <li><a href="{{ txt_lien("pied.lien_annuaire", route("annuaire.etablissements", [], false)) }}">{{ txt("nav.annuaire", "Annuaire") }}</a></li>
           <li><a href="{{ txt_lien("pied.lien_contact", "#rendez-vous") }}">{{ txt("pied.nav_contact", "Contact") }}</a></li>
         </ul>

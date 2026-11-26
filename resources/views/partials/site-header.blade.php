@@ -54,11 +54,13 @@
         <li class="{{ request()->routeIs('cncsep.*','autorisations.*') ? 'active' : '' }}">
           <a href="#" data-sub aria-haspopup="true">{{ txt("nav.activites", "Nos activités") }} <i class="fa fa-angle-down"></i></a>
           <ul class="sub">
-            <li><a href="{{ txt_lien("nav.lien_cncsep", route("cncsep.index", [], false)) }}"><i class="{{ txt_icone("nav.cncsep_icone", "fa-gavel") }}"></i>{{ txt("nav.cncsep", "CNCSEP") }}</a></li>
+            <li><a href="{{ txt_lien("nav.lien_cncsep", "https://accreditations.metfpa-deep.ci/auth/signin") }}"><i class="{{ txt_icone("nav.cncsep_icone", "fa-gavel") }}"></i>{{ txt("nav.cncsep", "CNCSEP") }}</a></li>
             <li><a href="{{ txt_lien("nav.lien_autorisations_exercer", "#") }}"><i class="{{ txt_icone("nav.autorisations_exercer_icone", "fa-file-signature") }}"></i>{{ txt("nav.autorisations_exercer", "Autorisations d'exercer") }}</a></li>
-            <li><a href="{{ txt_lien("nav.lien_autorisations_sortie", "#") }}"><i class="{{ txt_icone("nav.autorisations_sortie_icone", "fa-plane") }}"></i>{{ txt("nav.autorisations_sortie", "Autorisations de sortie") }}</a></li>
+            <li><a href="{{ txt_lien("nav.lien_autorisations_sortie", "https://rapports.metfpa-deep.ci/") }}"><i class="{{ txt_icone("nav.autorisations_sortie_icone", "fa-plane") }}"></i>{{ txt("nav.autorisations_sortie", "Autorisations de sortie") }}</a></li>
+            <li><a href="{{ txt_lien("nav.lien_bulletins", "#") }}"><i class="{{ txt_icone("nav.bulletins_icone", "fa-file-circle-check") }}"></i>{{ txt("nav.bulletins", "Authentification des bulletins") }}</a></li>
           </ul>
         </li>
+        <li class="{{ request()->routeIs('actualites.*') ? 'active' : '' }}"><a href="{{ txt_lien("nav.lien_actualites", route("actualites.index", [], false)) }}">{{ txt("nav.actualites", "Actualités") }}</a></li>
         <li class="{{ request()->routeIs('annuaire.*') ? 'active' : '' }}">
           <a href="#" data-sub aria-haspopup="true">{{ txt("nav.annuaire", "Annuaire") }} <i class="fa fa-angle-down"></i></a>
           <ul class="sub">

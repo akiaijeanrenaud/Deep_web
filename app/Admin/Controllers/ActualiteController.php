@@ -93,7 +93,7 @@ class ActualiteController extends AdminController
         $form->textarea('contenu', __('Contenu'));
         $form->image('galerie', "Image de l'actualité (affichée sur la page d'accueil)")->uniqueName();
         $form->text('image_url', 'Image : lien (facultatif, utilisé si aucune image téléversée)');
-        $form->date('date_publication', __('Date publication'))->default(date('Y-m-d || H:i:s'));
+        $form->date('date_publication', __('Date publication'))->default(date('Y-m-d'));
         // $form->datetime('created_by', __('Created by'))->default(date('Y-m-d H:i:s'));
         // $form->datetime('updated_by', __('Updated by'))->default(date('Y-m-d H:i:s'));
         // $form->datetime('deleted_by', __('Deleted by'))->default(date('Y-m-d H:i:s'));

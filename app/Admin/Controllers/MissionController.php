@@ -31,6 +31,10 @@ class MissionController extends AdminController
         $grid->column('image', __('Image'))->image(url('uploads'), 50, 50);
         // $grid->column('image', __('Image'))->image('/images', 50, 50);
         $grid->column('description', __('Description'))->limit(50);
+        $grid->column('article', 'Article')->display(function ($v) {
+            $texte = trim(strip_tags((string) $v));
+            return $texte === '' ? "<span class='text-muted'>—</span>" : e(\Illuminate\Support\Str::limit($texte, 70));
+        });
         $grid->column('created_at', __('Created at'));
         $grid->column('updated_at', __('Updated at'));
         $grid->column('deleted_at', __('Deleted at'));
@@ -55,6 +59,7 @@ class MissionController extends AdminController
         $show->field('titre', __('Titre'));
         $show->field('image', __('Image'));
         $show->field('description', __('Description'));
+        $show->field('article', 'Article');
         $show->field('created_at', __('Created at'));
         $show->field('updated_at', __('Updated at'));
         $show->field('deleted_at', __('Deleted at'));
@@ -82,6 +87,8 @@ class MissionController extends AdminController
             ->uniqueName()
             ->removable();
         $form->textarea('description', __('Description'));
+        $form->textarea('article', 'Article')->rows(12)
+            ->help('Article affiché sur la page « Nos missions », dans la partie Articles. Laissez une ligne vide entre deux paragraphes. Laissez le champ vide pour ne pas publier d\'article.');
         $form->datetime('created_by', __('Created by'))->default(date('Y-m-d H:i:s'));
         $form->datetime('updated_by', __('Updated by'))->default(date('Y-m-d H:i:s'));
         $form->datetime('deleted_by', __('Deleted by'))->default(date('Y-m-d H:i:s'));

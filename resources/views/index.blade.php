@@ -388,6 +388,10 @@
         @endforeach
       </div>
     @endif
+
+    @if($actuList->isNotEmpty())
+      <div style="margin-top:28px"><a class="btn btn-o" href="{{ txt_lien("actualites.lien_voir_plus", route("actualites.index", [], false)) }}">{{ txt("actualites.voir_plus", "Voir plus d'actualités") }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a></div>
+    @endif
   </div>
 </section>
 
@@ -490,19 +494,19 @@
         <fieldset class="fs">
           <legend><span class="num">1</span> {{ txt("rdv.legende1", "Vos coordonnées") }}</legend>
           <div class="grid2">
-            <label class="fld">{{ txt("rdv.f_nom", "Nom") }} <span class="req">*</span>
+            <label class="fld"><span class="lbl">{{ txt("rdv.f_nom", "Nom") }} <span class="req">*</span></span>
               <input type="text" name="nom" required placeholder="Votre nom" value="{{ old('nom') }}" autocomplete="family-name">
             </label>
-            <label class="fld">{{ txt("rdv.f_prenom", "Prénom") }} <span class="req">*</span>
+            <label class="fld"><span class="lbl">{{ txt("rdv.f_prenom", "Prénom") }} <span class="req">*</span></span>
               <input type="text" name="prenom" required placeholder="Votre prénom" value="{{ old('prenom') }}" autocomplete="given-name">
             </label>
-            <label class="fld">{{ txt("rdv.f_email", "Adresse e-mail") }} <span class="req">*</span>
+            <label class="fld"><span class="lbl">{{ txt("rdv.f_email", "Adresse e-mail") }} <span class="req">*</span></span>
               <input type="email" name="email" required placeholder="votre@email.com" value="{{ old('email') }}" autocomplete="email" inputmode="email">
             </label>
             <label class="fld">{{ txt("rdv.f_telephone", "Téléphone") }}
               <input type="tel" name="telephone" placeholder="+225 XX XX XX XX" value="{{ old('telephone') }}" autocomplete="tel" inputmode="tel">
             </label>
-            <label class="fld full">{{ txt("rdv.f_fonction", "Fonction dans l'établissement") }} <span class="req">*</span>
+            <label class="fld full"><span class="lbl">{{ txt("rdv.f_fonction", "Fonction dans l'établissement") }} <span class="req">*</span></span>
               <input type="text" name="fontion_etablissement" required placeholder="Ex. : responsable de l'établissement" value="{{ old('fontion_etablissement') }}">
             </label>
           </div>
@@ -511,11 +515,11 @@
         <fieldset class="fs">
           <legend><span class="num">2</span> {{ txt("rdv.legende2", "Votre rendez-vous") }}</legend>
           <div class="grid2">
-            <label class="fld">{{ txt("rdv.f_date", "Date souhaitée") }} <span class="req">*</span>
+            <label class="fld"><span class="lbl">{{ txt("rdv.f_date", "Date souhaitée") }} <span class="req">*</span></span>
               <input type="date" name="date_rdv" id="rdvDate" required min="{{ date('Y-m-d') }}" value="{{ old('date_rdv') }}">
               <small class="fld-hint">{{ txt("rdv.aide_date", "Du lundi au vendredi") }}</small>
             </label>
-            <label class="fld">{{ txt("rdv.f_creneau", "Créneau") }} <span class="req">*</span>
+            <label class="fld"><span class="lbl">{{ txt("rdv.f_creneau", "Créneau") }} <span class="req">*</span></span>
               <select name="heure_rdv" id="rdvHeure" required>
                 <option value="" {{ old('heure_rdv') == '' ? 'selected' : '' }}>{{ txt("rdv.choisir_creneau", "Choisir un créneau") }}</option>
                 @foreach($choix('rdv.creneaux', "08:00-09:00|08h00 – 09h00\n09:00-10:00|09h00 – 10h00\n10:00-11:00|10h00 – 11h00\n11:00-12:00|11h00 – 12h00\n14:00-15:00|14h00 – 15h00\n15:00-16:00|15h00 – 16h00\n16:00-17:00|16h00 – 17h00") as $val => $lib)
@@ -523,7 +527,7 @@
                 @endforeach
               </select>
             </label>
-            <label class="fld full">{{ txt("rdv.f_objet", "Objet du rendez-vous") }} <span class="req">*</span>
+            <label class="fld full"><span class="lbl">{{ txt("rdv.f_objet", "Objet du rendez-vous") }} <span class="req">*</span></span>
               <select name="objet" required>
                 <option value="">{{ txt("rdv.choisir_objet", "Sélectionner l'objet") }}</option>
                 @foreach($choix('rdv.objets', "agrement|Demande d'agrément\nautorisation|Autorisation d'exercer\nsuivi_dossier|Suivi de dossier\ninformation|Demande d'information\ncncsep|CNCSEP\nautre|Autre") as $val => $lib)
@@ -569,7 +573,7 @@
     nav.querySelectorAll('a[data-sub]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        if (window.innerWidth < 992) a.parentElement.classList.toggle('open');
+        if (window.innerWidth < 1181) a.parentElement.classList.toggle('open');
       });
     });
     document.addEventListener('click', function (e) {
@@ -586,7 +590,6 @@
   var closeFlash = function () { if (flash) { flash.remove(); flash = null; } };
   var fc = document.getElementById('flashClose');
   if (fc) fc.addEventListener('click', closeFlash);
-  if (flash) setTimeout(closeFlash, 15000);
 
   /* ----- Carrousel d'accueil ----- */
   var slider = document.getElementById('slider');
