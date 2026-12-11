@@ -72,6 +72,7 @@
         <li><a href="{{ txt_lien("nav.lien_parents", "#") }}">{{ txt("nav.parents", "Parents / Élèves") }}</a></li>
         <li><a href="{{ txt_lien("nav.lien_promoteurs", "#") }}">{{ txt("nav.promoteurs", "Espace Promoteurs") }}</a></li>
         <li><a href="{{ txt_lien("nav.lien_postulant", "#") }}">{{ txt("nav.postulant", "Espace Postulant") }}</a></li>
+        <li class="nav-connexion"><a href="{{ txt_lien("nav.lien_connexion", "/admin/auth/login") }}" class="btn btn-g"><i class="{{ txt_icone("nav.connexion_icone", "fa-user") }}"></i> {{ txt("nav.connexion", "Connexion") }}</a></li>
       </ul>
     </nav>
 

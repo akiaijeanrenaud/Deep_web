@@ -884,3 +884,10 @@ dialog.modal:not([open]) { display: none; }
 .data-table .badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 11px; border-radius: 999px; background: #fff; border: 1.5px solid var(--g100); color: var(--g700); font: 700 12.5px/1 var(--font-b); letter-spacing: .05em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
 .data-table .badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--o); }
 .data-table tbody tr:hover .badge { border-color: var(--o); color: var(--g900); background: var(--o-soft, #FFF1E0); }
+
+/* ---------- Bouton « Connexion » dans le menu mobile ---------- */
+.nav-connexion { display: none; }
+@media (max-width: 1180px) {
+  .nav > ul > li.nav-connexion { display: block; padding: 10px 0 4px; }
+  .nav > ul > li.nav-connexion > a { width: 100%; justify-content: center; min-height: 48px; color: #fff; border-radius: 10px; }
+}

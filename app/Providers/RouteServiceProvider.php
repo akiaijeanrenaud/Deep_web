@@ -56,6 +56,11 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting()
     {
+        // Formulaire de rendez-vous : 5 envois par heure et par adresse IP
+        RateLimiter::for('rdv', function (Request $request) {
+            return Limit::perHour(5)->by($request->ip());
+        });
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
         });

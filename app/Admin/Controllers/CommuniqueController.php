@@ -86,7 +86,9 @@ class CommuniqueController extends AdminController
         $form = new Form(new Communique());
 
         $form->text('titre', __('Titre'));
-        $form->file('fichier', __('Fichier'));
+        $form->file('fichier', __('Fichier'))->uniqueName()
+            ->rules('nullable|mimes:pdf,jpg,jpeg,png|max:10240')
+            ->help('PDF, JPG ou PNG, 10 Mo maximum.');
         $form->text('categorie', __('Categorie'));
         $form->date('date_publication', __('Date publication'))->default(date('Y-m-d'));
         $form->switch('flash_info', __('Flash info'));

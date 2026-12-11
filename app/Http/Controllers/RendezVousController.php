@@ -10,23 +10,17 @@ class RendezVousController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nom'                   => 'required',
-            'prenom'                => 'required',
-            'email'                 => 'required|email',
-            'telephone'             => 'nullable',
+            'nom'                   => 'required|string|max:100',
+            'prenom'                => 'required|string|max:100',
+            'email'                 => 'required|email|max:150',
+            'telephone'             => 'nullable|string|max:30',
             'date_rdv'              => 'required|date|after_or_equal:today',
-            'heure_rdv'             => 'required',
-            'objet'                 => 'required',
-            'fontion_etablissement' => 'required',
-            'message'               => 'nullable'
+            'heure_rdv'             => 'required|string|max:20',
+            'objet'                 => 'required|string|max:255',
+            'fontion_etablissement' => 'required|string|max:150',
+            'message'               => 'nullable|string|max:2000'
         ]);
 
-        if (RendezVous::where('email', $request->email)->exists()) {
-            return redirect('/')->with(['error' => 'L\'email que vous avez fourni est déjà utilisé pour un rendez-vous.']);
-        }
-        if (RendezVous::where('numero', $request->telephone)->exists()) {
-            return redirect('/')->with(['error' => 'Le numéro de téléphone que vous avez fourni est déjà utilisé pour un rendez-vous.']);
-        }
 
         // Vérification 1 : ce créneau (date + heure) est-il déjà pris ?
         $creneauPris = RendezVous::where('date', $request->date_rdv)

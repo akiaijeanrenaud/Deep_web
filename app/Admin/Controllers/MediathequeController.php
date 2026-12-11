@@ -76,7 +76,7 @@ class MediathequeController extends AdminController
         $form->text('titre', __('Titre'));
         $form->text('categorie', __('Categorie'));
         $form->file('media_url', 'Média (image, vidéo ou document)')->uniqueName()->removable()
-            ->rules('nullable|mimes:jpeg,png,jpg,gif,webp,svg,mp4,webm,mov,pdf|max:102400')
+            ->rules('nullable|mimes:jpeg,png,jpg,gif,webp,mp4,webm,mov,pdf|max:102400')
             ->help('Image, vidéo (MP4, WebM, MOV) ou PDF. 100 Mo max. Choisissez un nouveau fichier pour remplacer l\'actuel.');
         $form->datetime('created_by', __('Created by'))->default(date('Y-m-d H:i:s'));
         $form->datetime('updated_by', __('Updated by'))->default(date('Y-m-d H:i:s'));

@@ -35,8 +35,7 @@ class DocAnnexeCncsepController extends Controller
         $doc = DocAnnexeCncsep::findOrFail($id);
         abort_if(!$doc->active || !$doc->libelle, 404);
 
-        $filePath = public_path('uploads/' . $doc->libelle);
-        abort_unless(file_exists($filePath), 404, 'Fichier introuvable.');
+        $filePath = \App\Support\FichierPublic::chemin($doc->libelle);
 
         // PDF, JPG ou PNG : extension et type réels du fichier
         $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION)) ?: 'pdf';

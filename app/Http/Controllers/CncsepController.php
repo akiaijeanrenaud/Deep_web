@@ -57,22 +57,4 @@ class CncsepController extends Controller
         return view('cncsep.documents', compact('doc_annexe_cncseps', 'flashInfos', 'parametres'));
     }
 
-    /**
-     * Télécharger un document annexe
-     */
-    public function downloadAnnexe($id)
-    {
-        $doc = Communique::findOrFail($id);
-        
-        abort_if(!$doc->fichier, 404, 'Document non disponible');
-
-        $filePath = public_path('uploads/' . $doc->fichier);
-        
-        abort_unless(file_exists($filePath), 404, 'Fichier introuvable.');
-
-        $fileName = \Illuminate\Support\Str::slug($doc->titre ?? 'document') . '.' . 
-                    pathinfo($doc->fichier, PATHINFO_EXTENSION);
-
-        return response()->download($filePath, $fileName);
-    }
 }

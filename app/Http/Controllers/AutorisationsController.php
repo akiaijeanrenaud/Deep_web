@@ -51,16 +51,8 @@ class AutorisationsController extends Controller
     public function download($id)
     {
         $communique = DocCommuniqueAutorisation::findOrFail($id);
-        
-        if (!$communique->libelle) {
-            abort(404, 'Fichier non trouvé');
-        }
-        
-        $filePath = public_path('uploads/' . $communique->libelle);
-        
-        if (!file_exists($filePath)) {
-            abort(404, 'Fichier non trouvé sur le serveur');
-        }
+        abort_if(!$communique->active || !$communique->libelle, 404, 'Fichier non trouvé');
+        $filePath = \App\Support\FichierPublic::chemin($communique->libelle);
         
         $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION)) ?: 'pdf';
         return response()->download($filePath, (\Illuminate\Support\Str::slug($communique->titre) ?: 'document') . '.' . $extension);
@@ -73,8 +65,7 @@ class AutorisationsController extends Controller
         $annexe = DocAnnexeAutorisation::findOrFail($id);
         abort_if(!$annexe->active || !$annexe->libelle, 404, 'Fichier non trouvé');
 
-        $filePath = public_path('uploads/' . ltrim($annexe->libelle, '/'));
-        abort_unless(is_file($filePath), 404, 'Fichier non trouvé sur le serveur');
+        $filePath = \App\Support\FichierPublic::chemin($annexe->libelle);
 
         $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION)) ?: 'pdf';
         $nom = (\Illuminate\Support\Str::slug($annexe->titre) ?: 'annexe') . '.' . $extension;

@@ -95,6 +95,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
+
+        // En production, tout passe en HTTPS
+        if ($this->app->environment('production')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
         Paginator::useBootstrap();
 
         if (!Schema::hasTable('activites')) {
